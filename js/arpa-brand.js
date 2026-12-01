@@ -4,6 +4,9 @@
 (function (global) {
   const SETTINGS_KEY = 'arpa_suite_user_settings';
   const SETTINGS_CONFIGURED_KEY = 'arpa_suite_settings_configured';
+  // Licencia con la que este aparato ya trajo los datos de la empresa desde la nube (1-dic-2026):
+  // mientras no coincida con la licencia actual, primero se restaura y no se sube nada.
+  const COMPANY_RESTORED_FOR_KEY = 'arpa_company_restored_for';
   const LICENSE_CODE_KEY = 'arpa_suite_license_code';
   const LICENSE_API = 'https://script.google.com/macros/s/AKfycbw9wGLhbqFUt6FxRs0iLu_4xDntE8l2a4Vpd3BsXZyddPbII03BtFG6TpH7IpEe5Z3F/exec';
   const SALES_ENTRY_KEY = 'arpa_suite_sales_entry';
@@ -357,9 +360,19 @@
     });
   }
 
+  function getCompanyRestoredFor() {
+    try { return (localStorage.getItem(COMPANY_RESTORED_FOR_KEY) || '').trim().toUpperCase(); } catch (e) { return ''; }
+  }
+  function markCompanyRestoredFor(licencia) {
+    try { localStorage.setItem(COMPANY_RESTORED_FOR_KEY, String(licencia || '').trim().toUpperCase()); } catch (e) { /* ignore */ }
+  }
+
   function needsCompanyRestoreFromSheets() {
     const licencia = getLicenseCode();
     if (!licencia) return false;
+    // Licencia nueva en este aparato (o nunca restaurada): primero lo de la nube (caso 1-dic-2026:
+    // la bienvenida dejó "automatismos" y luego Guardar subió eso encima de los datos reales).
+    if (getCompanyRestoredFor() !== licencia) return true;
     // v2: también sincronizar si toca por intervalo (cada 30 min)
     // ArpaCloudSync carga después de arpa-brand en el HTML, pero este
     // código corre en DOMContentLoaded, cuando ya todos los scripts están listos.
@@ -379,6 +392,15 @@
     if (isDemoMode()) return;
     const licencia = getLicenseCode();
     if (!licencia) return;
+    // Este aparato todavía no trajo los datos de la nube con esta licencia: no se sube nada.
+    // Se restaura primero; si la nube no tenía datos, ahí sí se suben los de este aparato.
+    if (getCompanyRestoredFor() !== licencia) {
+      restoreCompanyDataFromSheets().then((r) => {
+        if (r === 'vacio' && getCompanyRestoredFor() === licencia) pushCompanyDataToSheets(getSettings());
+        if (r === true && typeof document !== 'undefined') { try { applyToUI(); } catch (e) { /* sin pantalla */ } }
+      });
+      return;
+    }
     const payload = {
       accion: 'saveCompanyData',
       licencia,
@@ -416,7 +438,12 @@
     if (!isDemoMode() && !needsCompanyRestoreFromSheets()) return Promise.resolve(false);
     return licenseJsonp({ accion: 'getCompanyData', licencia })
       .then((data) => {
-        if (!data || !data.encontrado || !String(data.nombreEmpresa || '').trim()) return false;
+        if (!data) return false;
+        if (!data.encontrado || !String(data.nombreEmpresa || '').trim()) {
+          // La nube no tiene datos de esta licencia: no hay nada que proteger.
+          if (!isDemoMode() && data.ok !== false) markCompanyRestoredFor(licencia);
+          return 'vacio';
+        }
         persistHomeFromSheets(data);
         if (isDemoMode()) {
           if (repairInvertedDemoIfNeeded(data.nombreEmpresa) && typeof document !== 'undefined') {
@@ -446,6 +473,7 @@
         if (String(patch.logoBase64 || '').trim()) setDedicatedLogo(patch.logoBase64);
         try { localStorage.setItem(SETTINGS_CONFIGURED_KEY, 'true'); } catch (e) {}
         persistHomeFromCurrent();
+        markCompanyRestoredFor(licencia);
         return true;
       })
       .catch((err) => {
@@ -1529,6 +1557,11 @@
     resetUnconfiguredFormFields,
     getSettings,
     saveSettings,
+    compressLogoDataUrl,
+    needsCompanyRestoreFromSheets,
+    restoreCompanyDataFromSheets,
+    pushCompanyDataToSheets,
+    COMPANY_RESTORED_FOR_KEY,
     applyCountry,
     getLogo,
     getAppLogo,
