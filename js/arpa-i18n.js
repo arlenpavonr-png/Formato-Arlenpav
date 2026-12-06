@@ -22,7 +22,7 @@
     'license_gate.validating': 'Verifying license…',
     'license_gate.expired_title': 'Your 7-day trial has ended.',
     'license_gate.expired_sub': 'To keep using ARPA Suite, message us and we will send you your license code after payment.',
-    'license_gate.btn_pro': 'Buy Pro plan',
+    'license_gate.btn_pro': 'Buy your plan',
     'license_gate.btn_pyme': 'Buy PYME plan',
     'license_gate.btn_comprar': 'Buy ARPA Suite',
     'license_gate.btn_whatsapp': 'Questions? Message us on WhatsApp',
