@@ -311,7 +311,8 @@
       magic_title2: 'Así te van a ver.',
       magic_sub: 'Tu cliente recibe esto en su WhatsApp. Con tu nombre. Sin papeles ni Excel.',
       doc: 'COTIZACIÓN',
-      example: 'Ejemplo · así queda con tus productos',
+      example: 'Precios de ejemplo · tú pones los tuyos',
+      ex_badge: 'EJEMPLO',
       total: 'TOTAL',
       real: 'Hacer una de verdad',
       share: 'Mandármela por WhatsApp',
@@ -342,7 +343,8 @@
       magic_title2: "This is how they'll see you.",
       magic_sub: 'Your client gets this on WhatsApp. With your name. No paper, no Excel.',
       doc: 'QUOTE',
-      example: 'Example · this is how it looks with your products',
+      example: 'Sample prices · you enter your own',
+      ex_badge: 'EXAMPLE',
       total: 'TOTAL',
       real: 'Make a real one',
       share: 'Send it to my WhatsApp',
@@ -560,7 +562,8 @@
 .pm-doc-h .n{flex:1;min-width:0;color:#fff;font-size:14px;font-weight:800;text-transform:uppercase;overflow-wrap:anywhere}
 .pm-doc-h .k{color:#E2C46B;font-size:10px;font-weight:800;letter-spacing:.08em}
 .pm-doc-b{padding:14px 16px;display:flex;flex-direction:column;gap:10px}
-.pm-doc-b .ex{font-size:11px;color:#6A7489}
+.pm-doc-b .ex{font-size:12px;font-weight:700;color:#7A5B00;background:#FFF4CC;border:1px dashed #C9A84C;border-radius:8px;padding:8px 10px;display:flex;align-items:center;gap:8px}
+.pm-doc-b .ex b{background:#C9A84C;color:#0B1530;border-radius:5px;padding:2px 7px;font-size:11px;letter-spacing:.08em}
 .pm-row{display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:8px 0;border-bottom:1px solid #EEF0F4}.pm-row b{white-space:nowrap}
 .pm-total{background:${NAVY_DOC};border-radius:8px;padding:11px 12px;display:flex;justify-content:space-between;align-items:center}
 .pm-total span{color:#AEB8CC;font-size:11px;font-weight:800;letter-spacing:.08em}.pm-total b{color:#E2C46B;font-size:20px}
@@ -623,7 +626,7 @@
     return bars(3)
       + '<div class="pm-center"><p class="pm-tag">' + esc(t('magic_tag', { s: secs })) + '</p><h1 class="pm-title" id="pm-title">' + esc(t('magic_title', { name: state.name })) + '<br>' + esc(t('magic_title2')) + '</h1></div>'
       + '<div class="pm-doc"><div class="pm-doc-h"><img src="' + esc(state.logo) + '" alt=""><span class="n">' + esc(state.name) + '</span><span class="k">' + esc(t('doc')) + '</span></div>'
-      + '<div class="pm-doc-b"><span class="ex">' + esc(t('example')) + '</span>'
+      + '<div class="pm-doc-b"><span class="ex"><b>' + esc(t('ex_badge')) + '</b>' + esc(t('example')) + '</span>'
       + items.map((it) => '<div class="pm-row"><span>' + esc(it[0]) + '</span><b>' + money(it[1]) + '</b></div>').join('')
       + '<div class="pm-total"><span>' + esc(t('total')) + '</span><b>' + money(total) + '</b></div></div></div>'
       + '<p class="pm-sub pm-center">' + esc(t('magic_sub')) + '</p>'
@@ -733,7 +736,8 @@
     const items = sampleFor(state.oficio);
     let y = 380;
     g.font = font(500, 26); g.fillStyle = '#6A7489';
-    g.fillText(t('example'), 110, 340);
+    g.fillStyle = '#FFF4CC'; g.fillRect(110, 305, W - 220, 50);
+    g.fillStyle = '#7A5B00'; g.font = font(800, 26); g.fillText(t('ex_badge') + ' · ' + t('example'), 124, 340);
     items.forEach((it) => {
       g.fillStyle = NAVY_DOC; g.font = font(500, 36);
       g.fillText(it[0], 110, y + 40);
