@@ -90,7 +90,7 @@
     wrap.innerHTML =
       '<label for="' + REVIEW_FIELD_ID + '">Link para reseñas en Google (opcional)</label>' +
       '<input type="url" id="' + REVIEW_FIELD_ID + '" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://g.page/r/…/review">' +
-      '<small style="display:block;font-size:11px;color:var(--muted,#64748b);margin-top:4px;">Si lo pones, el informe trae un botón para que el cliente te califique.</small>';
+      '<small style="display:block;font-size:11px;color:var(--muted,#64748b);margin-top:4px;">Si lo pone, el informe trae un botón para que el cliente lo califique.</small>';
     anchor.parentNode.insertBefore(wrap, anchor.nextSibling);
     const input = wrap.querySelector('input');
     const help = wrap.querySelector('small');
@@ -132,7 +132,7 @@
     const img = document.createElement('img');
     img.src = src;
     img.alt = 'Foto de la placa';
-    img.title = 'Toca para quitar';
+    img.title = 'Toque para quitar';
     img.style.cssText = 'width:100%;height:120px;object-fit:contain;border-radius:6px;cursor:pointer;background:#f1f5f9;';
     img.onclick = () => {
       input.value = '';

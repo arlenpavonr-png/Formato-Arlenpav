@@ -128,7 +128,7 @@ test('filtro: cada tipo muestra solo los comunes y sus propios puntos, nunca los
 test('filtro: sin tipo se ven solo los comunes, con el aviso y el selector arriba', () => {
   const { C } = load();
   const html = C.buildEditorHtml({ enabled: true, tipo: '', items: {} }, 'es', false);
-  assert.ok(html.includes('Elige el tipo de puerta para ver sus puntos.'), 'aviso corto');
+  assert.ok(html.includes('Elija el tipo de puerta para ver sus puntos.'), 'aviso corto');
   const enPantalla = [...html.matchAll(/data-item="([a-z_]+)"/g)].map((m) => m[1]);
   assert.strictEqual(enPantalla.length, 16);
   assert.ok(enPantalla.every((id) => id.startsWith('com_')), 'solo comunes');

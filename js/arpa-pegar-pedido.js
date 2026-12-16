@@ -136,7 +136,7 @@
         } else {
           monto = p.length > 1 ? parseMonto(p[1]) : null;
         }
-        if (monto == null) out.avisos.push('El cobro "' + p[0] + '" no trae valor: queda en 0 para que lo pongas.');
+        if (monto == null) out.avisos.push('El cobro "' + p[0] + '" no trae valor: queda en 0 para que lo ponga.');
         out.cobros.push({ desc: p[0], cant: cant, valor: monto == null ? 0 : monto });
       } else if (tipo === 'obs') {
         out.obs += (out.obs ? '\n' : '') + valor;
@@ -286,7 +286,7 @@
     });
     html += '</ul>';
     if (r.match.faltantes.length) {
-      html += '<p class="pp-error">⚠️ ' + t('No encontré en tu catálogo (agrégalos a mano):', 'Not found in your catalog (add them by hand):') + '</p><ul>';
+      html += '<p class="pp-error">⚠️ ' + t('No encontré en su catálogo (agréguelos a mano):', 'Not found in your catalog (add them by hand):') + '</p><ul>';
       r.match.faltantes.forEach(function (f) {
         let s = escapeHtml(f.cant + ' × ' + f.ref);
         if (f.sugerencias.length) {
@@ -317,7 +317,7 @@
       '<div class="pp-fondo"></div>' +
       '<div class="pp-caja" role="dialog" aria-modal="true" aria-labelledby="pp-titulo">' +
         '<h3 id="pp-titulo">📋 ' + t('Pegar pedido', 'Paste order') + '</h3>' +
-        '<p class="pp-ayuda">' + t('Pega aquí el pedido que te armó tu asistente (Gemini, Claude…). La app llena la cotización con tus precios.', 'Paste the order your assistant wrote. The app fills the quote with your prices.') + '</p>' +
+        '<p class="pp-ayuda">' + t('Pegue aquí el pedido que le armó su asistente (Gemini, Claude…). La app llena la cotización con sus precios.', 'Paste the order your assistant wrote. The app fills the quote with your prices.') + '</p>' +
         '<textarea id="pp-texto" rows="9" placeholder="#PEDIDO-ARPA&#10;CLIENTE: ...&#10;CIUDAD: ...&#10;PRODUCTO: CODIGO | 1&#10;COBRO: Instalación | 650000&#10;OBS: ...&#10;#FIN"></textarea>' +
         '<div class="pp-botones">' +
           '<button type="button" id="pp-portapapeles" class="pp-sec">' + t('Pegar del portapapeles', 'Paste from clipboard') + '</button>' +
@@ -335,14 +335,14 @@
         area.value = await navigator.clipboard.readText();
       } catch (e) {
         area.focus();
-        document.getElementById('pp-resultado').innerHTML = '<p class="pp-error">' + escapeHtml(t('No pude leer el portapapeles: mantén presionado el cuadro y elige Pegar.', 'Could not read the clipboard: long-press the box and choose Paste.')) + '</p>';
+        document.getElementById('pp-resultado').innerHTML = '<p class="pp-error">' + escapeHtml(t('No pude leer el portapapeles: mantenga presionado el cuadro y elija Pegar.', 'Could not read the clipboard: long-press the box and choose Paste.')) + '</p>';
       }
     });
     document.getElementById('pp-llenar').addEventListener('click', async function () {
       const res = document.getElementById('pp-resultado');
       const texto = area.value;
       if (!texto.trim()) { area.focus(); return; }
-      if (cotizacionTieneDatos() && !global.confirm(t('Ya hay una cotización en pantalla. ¿Empezar una nueva con este pedido? (la actual sigue guardada en el Historial si ya la guardaste)', 'There is a quote on screen. Start a new one with this order?'))) {
+      if (cotizacionTieneDatos() && !global.confirm(t('Ya hay una cotización en pantalla. ¿Empezar una nueva con este pedido? (la actual sigue guardada en el Historial si ya la guardó)', 'There is a quote on screen. Start a new one with this order?'))) {
         return;
       }
       try {
@@ -397,7 +397,7 @@
     btn.type = 'button';
     btn.className = 'pp-boton no-print';
     btn.id = 'btn-pegar-pedido';
-    btn.textContent = '📋 ' + t('Pegar pedido (de tu asistente IA)', 'Paste order (from your AI assistant)');
+    btn.textContent = '📋 ' + t('Pegar pedido (de su asistente IA)', 'Paste order (from your AI assistant)');
     btn.addEventListener('click', abrirModal);
     slot.appendChild(btn);
   }

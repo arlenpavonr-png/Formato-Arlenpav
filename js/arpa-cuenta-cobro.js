@@ -964,7 +964,7 @@
       scheduleCcDraftSave();
     });
     document.getElementById('btn-cc-limpiar')?.addEventListener('click', function() {
-      if (confirm('¿Seguro que quieres borrar toda la Cuenta de Cobro?')) {
+      if (confirm('¿Seguro que quiere borrar toda la Cuenta de Cobro?')) {
         limpiarFormulario();
       }
     });

@@ -483,7 +483,7 @@
   /* ── VIDEO ENTREGA + QR ── */
   /* Avisos flotantes (p. ej. "Próximo mantenimiento") no salen en el PDF impreso. */
   @media print { .no-print { display: none !important; } }
-  /* Sin empresa configurada, los textos de ayuda ("NOMBRE DE TU EMPRESA", "Configure…") no van al PDF. */
+  /* Sin empresa configurada, los textos de ayuda ("NOMBRE DE SU EMPRESA", "Configure…") no van al PDF. */
   @media print {
     html.brand-unconfigured #brand-company-name,
     html.brand-unconfigured #brand-company-contact,
@@ -2909,17 +2909,17 @@ document.documentElement.classList.add('license-checking');
   <button onclick="window.ArpaBrand.exitDemoMode()" style="background:#1a2a4a; color:#c9a84c; border:none; border-radius:4px; padding:4px 12px; font-size:12px; font-weight:700; cursor:pointer;">↩ Restaurar mi empresa</button>
 </div>
 <div id="arpa-install-banner" data-arpa-install-root data-arpa-install-display="flex" data-arpa-install-dismissable="1" style="display:none; position:sticky; top:0; z-index:9998; background:#1a2a4a; color:#c9a84c; padding:8px 12px; text-align:center; font-family:'DM Sans',sans-serif; font-size:13px; font-weight:600; gap:10px; align-items:center; justify-content:center; flex-wrap:wrap;">
-  <span>Instálala en tu celular en 10 segundos</span>
+  <span>Instálela en su celular en 10 segundos</span>
   <button type="button" data-arpa-install-btn style="background:#c9a84c; color:#1a2a4a; border:none; border-radius:4px; padding:6px 14px; font-size:12px; font-weight:700; cursor:pointer;">Instalar App</button>
-  <span data-arpa-install-ios style="display:none; font-weight:500; max-width:520px;">📤 En iPhone: toca Compartir (cuadrado con flecha hacia arriba) y luego "Agregar a pantalla de inicio"</span>
-  <span data-arpa-install-ios-other style="display:none; font-weight:500; max-width:520px;">🧭 Para instalar la app, abre este link en Safari</span>
+  <span data-arpa-install-ios style="display:none; font-weight:500; max-width:520px;">📤 En iPhone: toque Compartir (cuadrado con flecha hacia arriba) y luego "Agregar a pantalla de inicio"</span>
+  <span data-arpa-install-ios-other style="display:none; font-weight:500; max-width:520px;">🧭 Para instalar la app, abra este link en Safari</span>
   <button type="button" data-arpa-install-dismiss aria-label="Cerrar" style="background:transparent; color:#c9a84c; border:none; font-size:20px; line-height:1; cursor:pointer; padding:0 4px;">×</button>
 </div>
 
 <div id="trial-capture-gate" class="trial-capture-gate" role="dialog" aria-modal="true" aria-labelledby="trial-capture-title" hidden>
   <div class="trial-capture-card">
-    <h1 id="trial-capture-title" class="trial-capture-title" data-i18n="trial_capture.title_achievement">¡Sigue avanzando con ARPA Suite!</h1>
-    <p class="trial-capture-sub" data-i18n="trial_capture.subtitle_achievement">Completa el formulario en menos de un minuto. Te avisamos por WhatsApp antes de que venza tu prueba gratis.</p>
+    <h1 id="trial-capture-title" class="trial-capture-title" data-i18n="trial_capture.title_achievement">¡Siga avanzando con ARPA Suite!</h1>
+    <p class="trial-capture-sub" data-i18n="trial_capture.subtitle_achievement">Complete el formulario en menos de un minuto. Le avisamos por WhatsApp antes de que venza su prueba gratis.</p>
     <div class="trial-capture-field">
       <label for="trial-capture-name" data-i18n="trial_capture.label_name">Nombre completo</label>
       <input type="text" id="trial-capture-name" autocomplete="name" placeholder="Ej: Juan Pérez" data-i18n-placeholder="trial_capture.placeholder_name">
@@ -2947,19 +2947,19 @@ document.documentElement.classList.add('license-checking');
     <div id="license-gate-loading" class="license-gate-panel is-visible">
       <div class="license-gate-loading-spinner" aria-hidden="true"></div>
       <p id="license-gate-loading-text" class="license-gate-sub" data-i18n="license_gate.loading">Activando su prueba de 7 días…</p>
-      <p class="license-gate-manual-link"><span data-i18n="license_gate.have_code">¿Ya tienes un código de licencia?</span> <a href="#" id="license-show-manual-loading" data-i18n="license_gate.enter_code">Ingrésalo aquí</a></p>
+      <p class="license-gate-manual-link"><span data-i18n="license_gate.have_code">¿Ya tiene un código de licencia?</span> <a href="#" id="license-show-manual-loading" data-i18n="license_gate.enter_code">Ingrésalo aquí</a></p>
       <button type="button" id="license-loading-continue" class="license-gate-btn license-gate-loading-continue" hidden data-i18n="license_gate.btn_continue_trial">Continuar con prueba gratis</button>
     </div>
     <div id="license-gate-expired" class="license-gate-panel">
       <div class="license-gate-expired-icon" aria-hidden="true">⏱</div>
       <p class="license-gate-sub" data-i18n="license_gate.expired_title">Su prueba de 7 días ha terminado.</p>
-      <p class="license-gate-sub" data-i18n="license_gate.expired_sub">Para seguir usando ARPA Suite, escríbenos y te enviamos tu código de licencia al pagar.</p>
+      <p class="license-gate-sub" data-i18n="license_gate.expired_sub">Para seguir usando ARPA Suite, escríbanos y le enviamos su código de licencia al pagar.</p>
       <div class="license-gate-upgrade-btns">
         <!-- No hay página de precios publicada: la compra se hace por el WhatsApp oficial de ARPA Suite. -->
         <a id="license-btn-comprar" class="license-gate-btn-pro" href="https://wa.me/573016092542?text=Hola%2C%20quiero%20comprar%20ARPA%20Suite" target="_blank" rel="noopener" data-i18n="license_gate.btn_comprar">Comprar ARPA Suite</a>
       </div>
-      <a id="license-btn-whatsapp" class="license-gate-btn-link" href="https://wa.me/573016092542" target="_blank" rel="noopener" data-i18n="license_gate.btn_whatsapp">¿Dudas? Escríbenos por WhatsApp</a>
-      <p class="license-gate-manual-link"><span data-i18n="license_gate.have_code">¿Ya tienes un código de licencia?</span> <a href="#" id="license-show-manual" data-i18n="license_gate.enter_code">Ingrésalo aquí</a></p>
+      <a id="license-btn-whatsapp" class="license-gate-btn-link" href="https://wa.me/573016092542" target="_blank" rel="noopener" data-i18n="license_gate.btn_whatsapp">¿Dudas? Escríbanos por WhatsApp</a>
+      <p class="license-gate-manual-link"><span data-i18n="license_gate.have_code">¿Ya tiene un código de licencia?</span> <a href="#" id="license-show-manual" data-i18n="license_gate.enter_code">Ingrésalo aquí</a></p>
     </div>
     <div id="license-gate-activate" class="license-gate-panel">
       <p id="license-gate-sub" class="license-gate-sub" data-i18n="license_gate.subtitle">Ingrese su código de licencia para activar la plataforma.</p>
@@ -2981,7 +2981,7 @@ document.documentElement.classList.add('license-checking');
   <div class="onboarding-body">
     <div class="onboarding-card">
       <h1 id="onboarding-title" class="onboarding-title" data-i18n="onboarding.title">Bienvenido a ARPA Suite</h1>
-      <p class="onboarding-sub" data-i18n="onboarding.subtitle_rubro">¿Cuál es tu rubro principal?</p>
+      <p class="onboarding-sub" data-i18n="onboarding.subtitle_rubro">¿Cuál es su rubro principal?</p>
       <div class="onboarding-rubros" id="onboarding-rubros"></div>
     </div>
   </div>
@@ -2993,7 +2993,7 @@ document.documentElement.classList.add('license-checking');
       <h2 id="onboarding-demo-title" data-i18n="onboarding.demo.title">Catálogo BFT, Accessmatic, Elite y NAS</h2>
     </div>
     <div class="settings-modal-body">
-      <p id="onboarding-demo-text" class="onboarding-demo-text" data-i18n="onboarding.demo.text">¿Deseas precargar el catálogo base?</p>
+      <p id="onboarding-demo-text" class="onboarding-demo-text" data-i18n="onboarding.demo.text">¿Desea precargar el catálogo base?</p>
     </div>
     <div class="settings-modal-footer onboarding-demo-actions">
       <button type="button" id="btn-onboarding-demo-skip" class="btn-onboarding-demo-skip" data-i18n="onboarding.demo.btn_skip">Omitir, empezar vacío</button>
@@ -3008,9 +3008,9 @@ document.documentElement.classList.add('license-checking');
       <h2 id="onboarding-otro-title" data-i18n="onboarding.otro.title">Así funciona ARPA Suite</h2>
     </div>
     <div class="settings-modal-body">
-      <p class="onboarding-demo-text" data-i18n="onboarding.otro.text_intro">Vas a llenar este formato en el sitio del cliente, desde el celular.</p>
+      <p class="onboarding-demo-text" data-i18n="onboarding.otro.text_intro">Va a llenar este formato en el sitio del cliente, desde el celular.</p>
       <ul class="onboarding-explainer-list">
-        <li data-i18n="onboarding.otro.item1">📋 Llena los datos del servicio — toma 2 minutos</li>
+        <li data-i18n="onboarding.otro.item1">📋 Llene los datos del servicio — toma 2 minutos</li>
         <li data-i18n="onboarding.otro.item2">📄 Genera el PDF profesional al instante</li>
         <li data-i18n="onboarding.otro.item3">💬 Compártelo por WhatsApp o guárdalo — es gratis los primeros 7 días</li>
       </ul>
@@ -3399,7 +3399,7 @@ document.documentElement.classList.add('license-checking');
           </div>
         </div>
         <div class="resultados-cot" id="resultados-cot"></div>
-        <p id="cot-catalog-hint" class="cot-catalog-hint" hidden data-i18n="cot.hint.catalogo">Ve a Mi Catálogo para agregar tus productos</p>
+        <p id="cot-catalog-hint" class="cot-catalog-hint" hidden data-i18n="cot.hint.catalogo">Vaya a Mi Catálogo para agregar sus productos</p>
       </div>
     </div>
 
@@ -3895,7 +3895,7 @@ document.documentElement.classList.add('license-checking');
       </div>
       <div class="field">
         <label for="cat-form-cod"><span data-i18n="prod_modal.label.referencia">Referencia</span></label>
-        <input type="text" id="cat-form-cod" data-i18n-placeholder="prod_modal.placeholder.referencia" placeholder="Opcional: se crea sola si la dejas vacía">
+        <input type="text" id="cat-form-cod" data-i18n-placeholder="prod_modal.placeholder.referencia" placeholder="Opcional: se crea sola si la deja vacía">
       </div>
       <div class="grid g2">
         <div class="field">
@@ -3947,7 +3947,7 @@ document.documentElement.classList.add('license-checking');
       </div>
       <div class="settings-section" id="settings-demo-section" hidden>
         <div class="settings-section-title">Modo Demo</div>
-        <p class="logo-upload-hint">Primero activa el Modo Demo. Después ingresa los datos del cliente y guarda. Tus datos reales se respaldan y se restauran con un clic. No guardes los datos del cliente antes de activar.</p>
+        <p class="logo-upload-hint">Primero active el Modo Demo. Después ingrese los datos del cliente y guarde. Sus datos reales se respaldan y se restauran con un clic. No guarde los datos del cliente antes de activar.</p>
         <div id="settings-demo-btn-container">
           <!-- El JS inyecta aquí el botón correcto según el estado -->
         </div>
@@ -3990,7 +3990,7 @@ document.documentElement.classList.add('license-checking');
       <div id="settings-app-brand-section">
         <div id="settings-brand-lock" class="settings-brand-lock" hidden>
           Personalizar el nombre y el ícono de la app (pantalla de carga, título y encabezado) está disponible solo en el plan White Label.
-          <a href="https://wa.me/573016092542?text=Hola,%20quiero%20información%20sobre%20ARPA%20Suite%20White%20Label" target="_blank" rel="noopener noreferrer">Escríbenos por WhatsApp</a>
+          <a href="https://wa.me/573016092542?text=Hola,%20quiero%20información%20sobre%20ARPA%20Suite%20White%20Label" target="_blank" rel="noopener noreferrer">Escríbanos por WhatsApp</a>
           para conocer cómo activarla.
         </div>
         <div class="field">
@@ -4019,10 +4019,10 @@ document.documentElement.classList.add('license-checking');
           <option value="PE">🇵🇪 Perú</option>
           <option value="US">🇺🇸 Estados Unidos</option>
         </select>
-        <small data-i18n="settings.label.country_hint">Define automáticamente moneda e impuesto de tus documentos</small>
+        <small data-i18n="settings.label.country_hint">Define automáticamente moneda e impuesto de sus documentos</small>
       </div>
       <div class="field">
-        <label for="settings-currency" data-i18n="settings.label.currency">Moneda de tus documentos</label>
+        <label for="settings-currency" data-i18n="settings.label.currency">Moneda de sus documentos</label>
         <select id="settings-currency">
           <option value="COP" data-i18n="currency.cop">🇨🇴 COP — Peso colombiano</option>
           <option value="USD" data-i18n="currency.usd">🇺🇸 USD — Dólar estadounidense</option>
@@ -4033,12 +4033,12 @@ document.documentElement.classList.add('license-checking');
       </div>
       <!-- Idioma del PDF para el cliente (independiente del idioma de la app). Lo guarda js/arpa-i18n.js (arpa_doc_lang). -->
       <div class="field">
-        <label for="settings-doc-lang" data-i18n="settings.label.doc_lang">Idioma del PDF para tu cliente</label>
+        <label for="settings-doc-lang" data-i18n="settings.label.doc_lang">Idioma del PDF para su cliente</label>
         <select id="settings-doc-lang">
           <option value="es">Español</option>
           <option value="en">English</option>
         </select>
-        <small data-i18n="settings.label.doc_lang_hint">Cotizaciones, formatos y cuentas de cobro salen en este idioma. La app sigue en tu idioma.</small>
+        <small data-i18n="settings.label.doc_lang_hint">Cotizaciones, formatos y cuentas de cobro salen en este idioma. La app sigue en su idioma.</small>
       </div>
       <div class="settings-section-title" data-i18n="settings.section.bank">Datos Bancarios</div>
       <div class="field">
@@ -4091,7 +4091,7 @@ document.documentElement.classList.add('license-checking');
         <textarea id="settings-client-requirements" rows="4"></textarea>
       </div>
       <p class="logo-upload-hint" data-i18n="settings.hint.legal_docs">Si lo deja vacío, se usa el texto estándar (cambia con el idioma). Si escribe el suyo, se usa tal cual en Cotización y Formato.</p>
-      <div class="settings-section-title" data-i18n="settings.section.oficios">Tu oficio principal</div>
+      <div class="settings-section-title" data-i18n="settings.section.oficios">Su oficio principal</div>
       <p class="logo-upload-hint" data-i18n="settings.oficios.hint">Elija el oficio de su negocio. Solo puede tener uno activo (excepto licencia Founder). Cada oficio trae un catálogo base editable en Mi Catálogo.</p>
       <div id="settings-oficios-grid" class="settings-oficios-grid"></div>
       <div class="settings-section-title" data-i18n="settings.section.price_list">Lista de Precios</div>
@@ -4630,7 +4630,7 @@ window.addEventListener('DOMContentLoaded', () => {
     fechaFormato.value = window.fechaLocalISO(new Date());
   }
   if (ultimo === 0) {
-    campo.placeholder = '← Toca NUEVO N°';
+    campo.placeholder = '← Toque NUEVO N°';
   } else {
     campo.placeholder = `Último: ${formatearNumero(ultimo)}`;
   }
@@ -4733,7 +4733,7 @@ function renderFormatoFotos(slot) {
     const img = document.createElement('img');
     img.src = src;
     img.style.cssText = 'width:calc(50% - 2px);height:90px;object-fit:cover;border-radius:6px;cursor:pointer;';
-    img.title = 'Toca para quitar';
+    img.title = 'Toque para quitar';
     img.onclick = function () {
       // Antes un toque borraba la foto sin preguntar (Arlen la perdió así en el AP-031).
       const msg = window.ArpaI18n?.t?.('confirm.foto_quitar') || '¿Quitar esta foto del formato?';
@@ -5558,7 +5558,7 @@ document.addEventListener('arpa:sync-complete', updateSyncStatusText);
     if (section) section.hidden = !(esDueno() || active);
     if (active) {
       container.innerHTML =
-        '<p class="logo-upload-hint" style="color:#2e7d32;font-weight:600;margin:0 0 8px;">✓ Modo demo activo. Ingresa los datos del cliente abajo y elige su oficio en «Tu oficio principal» para que el catálogo y los textos sean los de su negocio.</p>' +
+        '<p class="logo-upload-hint" style="color:#2e7d32;font-weight:600;margin:0 0 8px;">✓ Modo demo activo. Ingrese los datos del cliente abajo y elija su oficio en «Su oficio principal» para que el catálogo y los textos sean los de su negocio.</p>' +
         '<button type="button" class="settings-save-btn" id="settings-demo-restore-btn" style="background:#c0392b;">↩ Restaurar mi empresa</button>';
       var restoreBtn = document.getElementById('settings-demo-restore-btn');
       if (restoreBtn) restoreBtn.onclick = function () { window.ArpaBrand.exitDemoMode(); };

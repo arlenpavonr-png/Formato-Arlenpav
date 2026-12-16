@@ -1096,10 +1096,10 @@
     try { global.history.replaceState(null, '', global.location.pathname + global.location.search); } catch (e) { /* sin historial */ }
     const n = lista.filter((d) => txt(d && d.nombre)).length;
     if (!n) return;
-    const ok = global.confirm('¿Agregar ' + n + ' clientes a tu directorio? No se borra ni se cambia nada de lo que ya tienes.');
+    const ok = global.confirm('¿Agregar ' + n + ' clientes a su directorio? No se borra ni se cambia nada de lo que ya tiene.');
     if (!ok) return;
     const cambios = unirAlDirectorio(lista);
-    global.alert(cambios ? 'Listo: directorio actualizado (' + cambios + ' clientes).' : 'Esos clientes ya estaban completos en tu directorio.');
+    global.alert(cambios ? 'Listo: directorio actualizado (' + cambios + ' clientes).' : 'Esos clientes ya estaban completos en su directorio.');
   }
 
   function engancharRender() {

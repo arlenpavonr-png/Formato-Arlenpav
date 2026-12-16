@@ -19,7 +19,7 @@
     es: {
       label: 'Link de pago (opcional)',
       placeholder: 'https://… (Bold, Wompi, Mercado Pago, PayPal)',
-      help: 'Solo si tienes un link de cobro (Bold, Wompi, Mercado Pago, PayPal). Sale en la cotización y la cuenta de cobro con un código QR. Nequi o Daviplata: pon "Nequi" como Banco y tu número como Número de cuenta, arriba.',
+      help: 'Solo si tiene un link de cobro (Bold, Wompi, Mercado Pago, PayPal). Sale en la cotización y la cuenta de cobro con un código QR. Nequi o Daviplata: ponga "Nequi" como Banco y su número como Número de cuenta, arriba.',
       invalid: 'Debe ser un link que empiece por https://',
       phone: 'Eso parece un número de celular: el número de Nequi o Daviplata va arriba, en Banco y Número de cuenta. Aquí solo va un link de pago.',
       title: 'PAGAR EN LÍNEA',
