@@ -17,7 +17,7 @@
       titulo: 'Activa ARPA Suite para siempre',
       precio: 'Pago único de <b>83 dólares</b> (en México unos $1,535 pesos; en Colombia $269.000). Sin mensualidades.',
       tarjeta: '<b>Con tarjeta de débito o crédito:</b> toque "Pagar con tarjeta", ponga su correo y su tarjeta. La página está en inglés: el botón dice "I want this!". En 2 minutos le llega su código al correo.',
-      colombia: '<b>¿En Colombia?</b> Paga por Nequi y envíenos el comprobante por WhatsApp.',
+      colombia: '<b>¿En Colombia?</b> Pague por Nequi y envíenos el comprobante por WhatsApp.',
       dudas: '<b>¿Dudas?</b> Escríbanos por WhatsApp.',
       btnTarjeta: 'Pagar con tarjeta',
       btnNequi: 'Pagar por Nequi (Colombia)',
