@@ -14,22 +14,22 @@
   var TXT = {
     es: {
       boton: 'Activar mi licencia',
-      titulo: 'Activa ARPA Suite para siempre',
-      precio: 'Pago único de <b>83 dólares</b> (en México unos $1,535 pesos; en Colombia $269.000). Sin mensualidades.',
-      tarjeta: '<b>Con tarjeta de débito o crédito:</b> toca "Pagar con tarjeta", pon tu correo y tu tarjeta. La página está en inglés: el botón dice "I want this!". En 2 minutos te llega tu código al correo.',
-      colombia: '<b>¿En Colombia?</b> Paga por Nequi y envíanos el comprobante por WhatsApp.',
-      dudas: '<b>¿Dudas?</b> Escríbenos por WhatsApp.',
+      titulo: 'Active ARPA Suite con un solo pago',
+      precio: 'Pago único de <b>83 dólares</b> (en México unos $1,535 pesos; en Colombia $340.000). Sin mensualidades.',
+      tarjeta: '<b>Con tarjeta de débito o crédito:</b> toque "Pagar con tarjeta", ponga su correo y su tarjeta. La página está en inglés: el botón dice "I want this!". En 2 minutos le llega su código al correo.',
+      colombia: '<b>¿En Colombia?</b> Pague por Nequi y envíenos el comprobante por WhatsApp.',
+      dudas: '<b>¿Dudas?</b> Escríbanos por WhatsApp.',
       btnTarjeta: 'Pagar con tarjeta',
       btnNequi: 'Pagar por Nequi (Colombia)',
       btnCodigo: 'Ya tengo mi código',
       btnDudas: 'Escribir por WhatsApp',
       cerrar: 'Cerrar',
-      msgNequi: 'Hola, quiero pagar ARPA Suite por Nequi ($269.000).',
+      msgNequi: 'Hola, quiero pagar ARPA Suite por Nequi ($340.000).',
       msgDudas: 'Hola, tengo una duda para activar ARPA Suite.'
     },
     en: {
       boton: 'Activate my license',
-      titulo: 'Activate ARPA Suite for life',
+      titulo: 'Activate ARPA Suite with a one-time payment',
       precio: 'One-time payment of <b>83 USD</b>. No monthly fees.',
       tarjeta: '<b>With a debit or credit card:</b> tap "Pay with card", enter your email and card, and tap "I want this!". Your code arrives by email in about 2 minutes.',
       colombia: '<b>In Colombia?</b> Pay with Nequi and send us the receipt on WhatsApp.',
@@ -39,7 +39,7 @@
       btnCodigo: 'I already have my code',
       btnDudas: 'Message us on WhatsApp',
       cerrar: 'Close',
-      msgNequi: 'Hi, I want to pay for ARPA Suite with Nequi ($269.000 COP).',
+      msgNequi: 'Hi, I want to pay for ARPA Suite with Nequi ($340.000 COP).',
       msgDudas: 'Hi, I have a question about activating ARPA Suite.'
     }
   };

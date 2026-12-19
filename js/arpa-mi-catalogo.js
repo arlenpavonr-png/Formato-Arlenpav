@@ -895,7 +895,7 @@
         });
 
         if (!toImport.length) {
-          alert('✓ Ya tienes todos los productos del catálogo maestro.');
+          alert('✓ Ya tiene todos los productos del catálogo maestro.');
           return;
         }
 

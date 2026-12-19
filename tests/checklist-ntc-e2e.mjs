@@ -380,7 +380,7 @@ try {
     }));
     const solo = (v, pref) => v.ids.every((id) => id.startsWith('com_') || id.startsWith(pref));
     let v = await ver();
-    assert(v.ids.length === 16 && solo(v, 'com_') && v.aviso.includes('Elige el tipo de puerta'), `${nombre}: sin tipo, solo 16 comunes y el aviso`);
+    assert(v.ids.length === 16 && solo(v, 'com_') && v.aviso.includes('Elija el tipo de puerta'), `${nombre}: sin tipo, solo 16 comunes y el aviso`);
     assert(v.selArriba, `${nombre}: el selector de tipo está arriba de la lista`);
     await pd.click('label[for="c1"]');
     v = await ver();

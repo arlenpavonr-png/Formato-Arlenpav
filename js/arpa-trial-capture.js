@@ -142,7 +142,7 @@
     return getTrialDayIndex() >= 2;
   }
 
-  /** Nombre del negocio que el técnico ya dio (Configuración o "Antes de tu primer PDF"). */
+  /** Nombre del negocio que el técnico ya dio (Configuración o "Antes de su primer PDF"). */
   function getKnownName() {
     try {
       const stored = (localStorage.getItem(TRIAL_NOMBRE_KEY) || '').trim();
@@ -334,7 +334,7 @@
     if (options.title) {
       titleEl.textContent = options.title;
     } else if (variant === 'achievement') {
-      titleEl.textContent = t('trial_capture.title_achievement', '¡Sigue avanzando con ARPA Suite!');
+      titleEl.textContent = t('trial_capture.title_achievement', '¡Siga avanzando con ARPA Suite!');
     } else {
       titleEl.textContent = t('trial_capture.title', 'Bienvenido a ARPA Suite');
     }
@@ -344,12 +344,12 @@
     } else if (variant === 'achievement') {
       subEl.textContent = t(
         'trial_capture.subtitle_achievement',
-        'Completa el formulario en menos de un minuto. Te avisamos por WhatsApp antes de que venza tu prueba gratis.'
+        'Complete el formulario en menos de un minuto. Le avisamos por WhatsApp antes de que venza su prueba gratis.'
       );
     } else {
       subEl.textContent = t(
         'trial_capture.subtitle_backup',
-        'Para recordarte antes de que termine tu prueba y poder ayudarte, déjanos un WhatsApp de contacto.'
+        'Para recordarle antes de que termine su prueba y poder ayudarle, déjenos un WhatsApp de contacto.'
       );
     }
 
@@ -572,8 +572,8 @@
     setFlag(TRIAL_AFTER_SAVE_ASKED_KEY);
     // Cada documento con su género: "tu cotización quedó guardada", "tu formato quedó guardado".
     const title = docType === 'cotizacion'
-      ? t('trial_capture.title_after_save_cot', '¡Tu cotización quedó guardada!')
-      : t('trial_capture.title_after_save', '¡Tu {doc} quedó guardado!')
+      ? t('trial_capture.title_after_save_cot', '¡Su cotización quedó guardada!')
+      : t('trial_capture.title_after_save', '¡Su {doc} quedó guardado!')
         .replace('{doc}', t('trial_capture.doc_formato', 'Formato de Servicio'));
 
     showCapture({
@@ -582,7 +582,7 @@
       title: title,
       subtitle: t(
         'trial_capture.subtitle_after_save_wa',
-        'Te avisamos por WhatsApp antes de que venza tu prueba.'
+        'Le avisamos por WhatsApp antes de que venza su prueba.'
       ),
       btnText: t('trial_capture.btn_submit_modal', 'Enviar datos'),
       allowLater: true
@@ -615,10 +615,10 @@
     showCapture({
       mode: 'fullscreen',
       variant: 'achievement',
-      title: t('trial_capture.title_achievement', '¡Sigue avanzando con ARPA Suite!'),
+      title: t('trial_capture.title_achievement', '¡Siga avanzando con ARPA Suite!'),
       subtitle: t(
         'trial_capture.subtitle_achievement',
-        'Completa el formulario en menos de un minuto. Te avisamos por WhatsApp antes de que venza tu prueba gratis.'
+        'Complete el formulario en menos de un minuto. Le avisamos por WhatsApp antes de que venza su prueba gratis.'
       ),
       btnText: t('trial_capture.btn_start', 'Continuar a la app'),
       onComplete: onContinue,
@@ -642,7 +642,7 @@
       title: t('trial_capture.title', 'Bienvenido a ARPA Suite'),
       subtitle: t(
         'trial_capture.subtitle_backup',
-        'Para recordarte antes de que termine tu prueba y poder ayudarte, déjanos un WhatsApp de contacto.'
+        'Para recordarle antes de que termine su prueba y poder ayudarle, déjenos un WhatsApp de contacto.'
       ),
       btnText: t('trial_capture.btn_submit', 'Guardar y continuar'),
       allowLater: true

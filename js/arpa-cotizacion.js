@@ -196,7 +196,7 @@
     const visibles = encontrados.slice(0, MAX_RESULTADOS_COT);
     const en = isEnglishUi();
     let conteo = en ? `${total} product${total === 1 ? '' : 's'}` : `${total} producto${total === 1 ? '' : 's'}`;
-    if (total > MAX_RESULTADOS_COT) conteo += en ? ` · showing ${MAX_RESULTADOS_COT}, type to narrow` : ` · mostrando ${MAX_RESULTADOS_COT}, escribe para afinar`;
+    if (total > MAX_RESULTADOS_COT) conteo += en ? ` · showing ${MAX_RESULTADOS_COT}, type to narrow` : ` · mostrando ${MAX_RESULTADOS_COT}, escriba para afinar`;
     res.innerHTML = `<div class="resultado-conteo">${escapeHtml(conteo)}</div>` + visibles.map((p) =>
       `<div class="resultado-item" data-cod="${escapeHtml(p.cod)}" data-pvp="${p.pvp || 0}">
         <span class="resultado-cod">${escapeHtml(p.cod)}</span>
@@ -1115,7 +1115,7 @@
     const obs     = document.getElementById('cot-obs')?.value.trim() || '';
 
     if (!nombre) {
-      alert('Agrega el nombre del cliente antes de generar la Cuenta de Cobro.');
+      alert('Agregue el nombre del cliente antes de generar la Cuenta de Cobro.');
       return;
     }
 
@@ -1151,7 +1151,7 @@
         const tieneCliente = d && d.clienteNombre && d.clienteNombre.trim();
         const tieneItems = d && Array.isArray(d.servicios) && d.servicios.some(function(s) { return s.desc && s.desc.trim(); });
         if (tieneCliente || tieneItems) {
-          const msg = 'Ya tienes una Cuenta de Cobro en progreso' + (tieneCliente ? ' para ' + d.clienteNombre : '') + '.\n¿Sobreescribir con los datos de esta cotización?';
+          const msg = 'Ya tiene una Cuenta de Cobro en progreso' + (tieneCliente ? ' para ' + d.clienteNombre : '') + '.\n¿Sobreescribir con los datos de esta cotización?';
           if (!confirm(msg)) return;
         }
       }

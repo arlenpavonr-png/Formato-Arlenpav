@@ -622,7 +622,7 @@
     const company = (s.companyName || '').trim();
     // Eligió "Sacar sin nombre": el documento (y el PDF por WhatsApp) va limpio, sin textos de ayuda.
     const sinNombre = !configured && isPdfSinNombre();
-    const companyUpper = configured ? company.toUpperCase() : (sinNombre ? '' : (window.ArpaI18n?.t?.('brand.company_name.placeholder') || 'NOMBRE DE TU EMPRESA'));
+    const companyUpper = configured ? company.toUpperCase() : (sinNombre ? '' : (window.ArpaI18n?.t?.('brand.company_name.placeholder') || 'NOMBRE DE SU EMPRESA'));
     const companyLogo = getLogo(s);
     const appLogo = getAppLogo(s);
     const appBrandName = getAppBrandName(s);
@@ -1180,14 +1180,14 @@
       overlay.innerHTML = `
         <div class="settings-modal">
           <div class="settings-modal-header">
-            <h2>${tr('quick_company.title', 'Antes de tu primer PDF')}</h2>
+            <h2>${tr('quick_company.title', 'Antes de su primer PDF')}</h2>
             <button type="button" class="settings-modal-close" data-qc="cancel" aria-label="${tr('common.btn.cancel', 'Cancelar')}">&times;</button>
           </div>
           <div class="settings-modal-body">
-            <p style="margin:0 0 12px;line-height:1.45;">${tr('quick_company.intro', '¿Cómo se llama tu negocio? Así sale en el PDF. Si prefieres, sácalo sin nombre y lo pones después.')}</p>
+            <p style="margin:0 0 12px;line-height:1.45;">${tr('quick_company.intro', '¿Cómo se llama su negocio? Así sale en el PDF. Si prefiere, sáquelo sin nombre y lo pone después.')}</p>
             <p class="settings-error" data-qc="error" role="alert" hidden></p>
             <div class="field">
-              <label for="qc-company">${tr('quick_company.label.nombre', 'Nombre de tu negocio')}</label>
+              <label for="qc-company">${tr('quick_company.label.nombre', 'Nombre de su negocio')}</label>
               <input type="text" id="qc-company" autocomplete="organization">
             </div>
             <div class="field">
@@ -1223,7 +1223,7 @@
         const name = overlay.querySelector('#qc-company').value.trim();
         const err = overlay.querySelector('[data-qc="error"]');
         if (!name) {
-          err.textContent = tr('quick_company.error.nombre', 'Escribe el nombre de tu negocio.');
+          err.textContent = tr('quick_company.error.nombre', 'Escriba el nombre de su negocio.');
           err.hidden = false;
           overlay.querySelector('#qc-company').focus();
           return;
