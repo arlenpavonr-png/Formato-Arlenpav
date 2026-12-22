@@ -317,7 +317,9 @@
       garantia: leerGarantia(),
       firmaCliente: firma('canvas-firma-cliente'),
       firmaTecnico: firma('canvas-firma-tecnico'),
-      resena: getReviewLink()
+      resena: getReviewLink(),
+      // Video de entrega (campo del formulario): enlace tocable + QR en el PDF y en el mensaje de WhatsApp.
+      video: normalizarUrl(val('formato-video-url'))
     };
   }
 
@@ -400,6 +402,11 @@
 .aih .btn.w{background:#fff;color:#16284B}
 .aih .qr{margin-left:auto;text-align:center;font-size:10px;color:#C9D1E2;flex:none}
 .aih .qr img{width:74px;height:74px;background:#fff;border-radius:6px;padding:3px;display:block;margin-bottom:3px}
+.aih .vid{display:flex;gap:14px;align-items:center;background:#F3F5F9;border-radius:10px;padding:12px 14px}
+.aih .vid .txt{flex:1;min-width:0}
+.aih .vid .btn.v{display:block;background:#16284B;color:#fff;font-size:16px;padding:13px 12px}
+.aih .vid .u{font-size:10.5px;color:#4A5570;margin-top:7px;word-break:break-all;line-height:1.3}
+.aih .vid .qr{color:#4A5570;margin-left:0}
 .aih .firmas{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:10px}
 .aih .firmas .f{font-size:12px;color:#4A5570}
 .aih .firmas .trazo{height:50px;display:flex;align-items:flex-end}
@@ -436,7 +443,7 @@
   }
 
   /** Bloques del informe en orden. Cada bloque va entero en una hoja (nunca se parte). */
-  function bloquesHtml(d, qr) {
+  function bloquesHtml(d, qr, qrVideo) {
     const e = d.empresa;
     const b = [];
     const titulo = d.esPuerta ? 'Trabajo terminado. Su puerta quedó funcionando.' : 'Trabajo terminado.';
@@ -481,6 +488,14 @@
 
     if (d.obs.length > 1) b.push('<h2>Observaciones</h2><ul class="obs">' + d.obs.slice(1).map((o) => '<li>' + esc(o) + '</li>').join('') + '</ul>');
 
+    // Video de entrega: botón tocable (queda como enlace dentro del PDF) y QR para quien lo vea impreso.
+    if (d.video) {
+      const corto = d.video.length > 80 ? d.video.slice(0, 77) + '…' : d.video;
+      b.push('<h2>Video de entrega</h2><div class="vid"><div class="txt"><a class="btn v" data-link="' + esc(d.video) + '">▶ Ver video de entrega</a>' +
+        '<div class="u" data-link="' + esc(d.video) + '">' + esc(corto) + '</div></div>' +
+        (qrVideo ? '<div class="qr"><img src="' + qrVideo + '">Escanee</div>' : '') + '</div>');
+    }
+
     const prox = proximoMantenimiento(d);
     // El mantenimiento ya va en "Siguiente paso": en la garantía no se repite.
     const garantia = prox ? d.garantia.filter((g) => !/manten/i.test(g.titulo)) : d.garantia;
@@ -509,9 +524,9 @@
   }
 
   /** Vista previa en una sola pieza (para pruebas). */
-  function buildHtml(d, qr) {
+  function buildHtml(d, qr, qrVideo) {
     return '<div class="aih medir">' + cabeceraHtml(d, false) + '<div class="main">' +
-      bloquesHtml(d, qr).map((x) => '<div class="blk">' + x + '</div>').join('') + '</div>' + pieHtml(d, 1, 1) + '</div>';
+      bloquesHtml(d, qr, qrVideo).map((x) => '<div class="blk">' + x + '</div>').join('') + '</div>' + pieHtml(d, 1, 1) + '</div>';
   }
 
   function qrDataUrl(url) {
@@ -571,7 +586,8 @@
     if (!jsPDF || !html2canvas) throw new Error('sin jsPDF/html2canvas');
     const d = leerDatos();
     const qr = await qrDataUrl(d.resena);
-    const bloques = bloquesHtml(d, qr);
+    const qrVideo = await qrDataUrl(d.video);
+    const bloques = bloquesHtml(d, qr, qrVideo);
 
     const host = document.createElement('div');
     host.setAttribute('aria-hidden', 'true');
