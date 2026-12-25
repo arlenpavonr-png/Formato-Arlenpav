@@ -5,7 +5,22 @@
   const PRICE_LIST_KEY = 'arpa_suite_price_list';
 
   const DEFAULT_PRICE_LIST = {
-    instalacion: { labelKey: 'pricing.default.instalacion', value: 350000 },
+    // Precios de instalación de Arlen (25-dic-2026), Medellín casco urbano / zona rural.
+    // "Instalación" = corrediza en Medellín; los demás salen solo como sugerencias (sugerida: true).
+    instalacion: { labelKey: 'pricing.default.instalacion', value: 650000 },
+    instalacionBatiente: { labelKey: 'pricing.default.instalacion_batiente', value: 750000, sugerida: true },
+    instalacionLevadiza: { labelKey: 'pricing.default.instalacion_levadiza', value: 550000, sugerida: true },
+    instalacionSeccional: { labelKey: 'pricing.default.instalacion_seccional', value: 750000, sugerida: true },
+    instalacionBarrera: { labelKey: 'pricing.default.instalacion_barrera', value: 750000, sugerida: true },
+    instalacionTecho: { labelKey: 'pricing.default.instalacion_techo', value: 650000, sugerida: true },
+    instalacionVidrio: { labelKey: 'pricing.default.instalacion_vidrio', value: 950000, sugerida: true },
+    instalacionCorredizaRural: { labelKey: 'pricing.default.instalacion_corrediza_rural', value: 750000, sugerida: true },
+    instalacionBatienteRural: { labelKey: 'pricing.default.instalacion_batiente_rural', value: 850000, sugerida: true },
+    instalacionLevadizaRural: { labelKey: 'pricing.default.instalacion_levadiza_rural', value: 650000, sugerida: true },
+    instalacionSeccionalRural: { labelKey: 'pricing.default.instalacion_seccional_rural', value: 850000, sugerida: true },
+    instalacionBarreraRural: { labelKey: 'pricing.default.instalacion_barrera_rural', value: 850000, sugerida: true },
+    instalacionTechoRural: { labelKey: 'pricing.default.instalacion_techo_rural', value: 750000, sugerida: true },
+    instalacionVidrioRural: { labelKey: 'pricing.default.instalacion_vidrio_rural', value: 1050000, sugerida: true },
     visitaTecnica: { labelKey: 'pricing.default.visita_tecnica', value: 85000 },
     mantenimiento: { labelKey: 'pricing.default.mantenimiento', value: 120000 },
     reparacion: { labelKey: 'pricing.default.reparacion', value: 150000 },

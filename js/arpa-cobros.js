@@ -320,7 +320,7 @@
     const list = global.ArpaPricing?.getPriceList?.();
     const defaults = global.ArpaPricing?.DEFAULT_PRICE_LIST;
     if (!list || !defaults) return;
-    store.lines = Object.keys(defaults).map((key) => {
+    store.lines = Object.keys(defaults).filter((key) => !defaults[key].sugerida).map((key) => {
       const item = list[key] || {};
       return createLine(item.label || global.ArpaI18n?.t?.(defaults[key].labelKey) || key, item.value, {
         priceKey: key,
