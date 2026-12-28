@@ -463,16 +463,19 @@
     return concepto || getSinDescripcion();
   }
   /**
-   * Al abrir una cotización vieja del historial, pregunta si es para hacer una NUEVA.
-   * Antes quedaba con el mismo número y la fecha vieja: al guardarla reemplazaba la
-   * original y quedaba enterrada en el mes viejo del historial (pasó con la AP-185).
+   * Al reabrir una cotización del historial CONSERVA SU NÚMERO (Aceptar, lo normal).
+   * Solo si la persona elige "Cancelar" se prepara una copia como cotización NUEVA:
+   * fecha de hoy y SIN número; el número nuevo se asigna recién al guardar, generar el
+   * PDF o compartir (no se gasta uno solo por mirar). Antes Aceptar sacaba un número
+   * nuevo y la cotización quedaba repetida (AP-COT-251 → 252, 21-dic-2026).
+   * Devuelve true si preparó una copia nueva.
    */
   function ofrecerCotizacionNueva(numero) {
     const en = (global.ArpaI18n?.getLang?.() || 'es') === 'en';
     const msg = en
-      ? 'Quote ' + numero + ' restored.\n\nOK = use it as the base for a NEW quote (new number and today\'s date).\nCancel = edit ' + numero + ' itself.'
-      : 'Se abrió la cotización ' + numero + '.\n\nAceptar = usarla como base para una cotización NUEVA (número nuevo y fecha de hoy).\nCancelar = editar la misma ' + numero + '.';
-    if (!global.confirm(msg)) return false;
+      ? 'Quote ' + numero + ' opened.\n\nOK = keep working on ' + numero + ' (same number).\nCancel = make a COPY as a NEW quote (new number when you save, today\'s date).'
+      : 'Se abrió la cotización ' + numero + '.\n\nAceptar = seguir con la misma ' + numero + ' (conserva su número).\nCancelar = hacer una COPIA como cotización NUEVA (número nuevo al guardar y fecha de hoy).';
+    if (global.confirm(msg)) return false;
     const hoy = new Date();
     const iso = function (d) {
       if (typeof global.fechaLocalISO === 'function') return global.fechaLocalISO(d);
@@ -485,10 +488,6 @@
     if (validez) validez.value = iso(new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate() + 15));
     const num = document.getElementById('numero-cot');
     if (num) num.value = '';
-    try {
-      const p = global.ArpaCotizacion?.nuevoCotNumero?.();
-      if (p && typeof p.then === 'function') p.catch(function () {});
-    } catch (e) { /* el número se asigna al guardar */ }
     global.ArpaCotizacion?.scheduleCotDraftSave?.();
     return true;
   }
@@ -955,6 +954,7 @@
     exportCSV,
     removeRecord,
     verDocumento,
+    ofrecerCotizacionNueva,
     separarFotos,
     unirFotos,
     leerFotosDispositivo,

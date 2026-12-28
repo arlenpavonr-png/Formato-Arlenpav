@@ -33,7 +33,26 @@
     window.open(url, '_blank', 'noopener,noreferrer');
   }
 
+  /** Enlace del video de entrega (campo del formato) listo para el mensaje; '' si no hay o no es válido. */
+  function getVideoEntregaUrl() {
+    let s = String(document.getElementById('formato-video-url')?.value || '').trim();
+    if (!s) return '';
+    if (!/^https?:\/\//i.test(s) && /^[\w-]+(\.[\w-]+)+(\/|$)/.test(s)) s = 'https://' + s;
+    try {
+      const u = new URL(s);
+      return (u.protocol === 'https:' || u.protocol === 'http:') && u.hostname.indexOf('.') >= 0 ? u.href : '';
+    } catch (e) { return ''; }
+  }
+
   function buildFormatoMessage() {
+    const base = buildFormatoMessageBase();
+    const video = getVideoEntregaUrl();
+    if (!video) return base;
+    const en = global.ArpaDocLang?.isEnglish?.();
+    return base + '\n\n' + (en ? 'Delivery video: ' : 'Video de entrega: ') + video;
+  }
+
+  function buildFormatoMessageBase() {
     const nombre = readFormatoField(document.getElementById('formato-cliente-nombre')) || 'Cliente';
     const numero = readFormatoField(document.getElementById('numero-formato')) || '—';
     const fecha = document.getElementById('formato-fecha')?.value?.trim() || '—';
@@ -149,6 +168,7 @@
     compartirFormatoWhatsApp,
     generarFormatoPdfFile,
     buildFormatoMessage,
+    getVideoEntregaUrl,
     buildWaMeUrl,
     openWhatsAppWithMessage
   };

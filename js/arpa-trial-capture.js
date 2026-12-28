@@ -7,6 +7,7 @@
 
   const LICENSE_API = 'https://script.google.com/macros/s/AKfycbw9wGLhbqFUt6FxRs0iLu_4xDntE8l2a4Vpd3BsXZyddPbII03BtFG6TpH7IpEe5Z3F/exec';
   const LICENSE_CODE_KEY = 'arpa_suite_license_code';
+  const DEVICE_ID_KEY = 'arpa_suite_device_id';
   const ACTIVE_OFICIOS_KEY = 'arpa_active_oficios';
   const TRIAL_START_KEY = 'arpa_trial_fecha_inicio';
   const TRIAL_WHATSAPP_KEY = 'arpa_trial_whatsapp';
@@ -16,6 +17,7 @@
   const TRIAL_ID_KEY = 'arpa_trial_id';
   const TRIAL_SYNCED_KEY = 'arpa_trial_synced';
   const TRIAL_DOC_SAVED_KEY = 'arpa_trial_doc_saved';
+  const TRIAL_DOC_MIN_KEY = 'arpa_trial_min_primer_doc';
   const TRIAL_CAPTURED_KEY = 'arpa_trial_captured';
   // "Ahora no": fecha (AAAA-MM-DD) hasta la que no se vuelve a pedir; después sale al abrir la app.
   const TRIAL_LATER_KEY = 'arpa_trial_capture_ahora_no';
@@ -377,7 +379,8 @@
         trialId: localStorage.getItem(TRIAL_ID_KEY) || '',
         nombre: localStorage.getItem(TRIAL_NOMBRE_KEY) || '',
         oficio: localStorage.getItem(TRIAL_OFICIO_KEY) || '',
-        pais: localStorage.getItem(TRIAL_PAIS_KEY) || ''
+        pais: localStorage.getItem(TRIAL_PAIS_KEY) || '',
+        minutosPrimerDoc: localStorage.getItem(TRIAL_DOC_MIN_KEY) || ''
       };
     } catch (e) {
       return null;
@@ -589,7 +592,55 @@
     });
   }
 
+  /** Minutos entre abrir la app (el trialId trae la hora: t-<ms>-xxxx) y ahora; null si no se puede saber. */
+  function minutesSinceTrialStart(nowMs) {
+    try {
+      const m = /^t-(\d{10,})-/.exec(localStorage.getItem(TRIAL_ID_KEY) || '');
+      if (!m) return null;
+      const min = Math.round(((nowMs || Date.now()) - Number(m[1])) / 60000);
+      return min >= 0 && min <= 10080 ? min : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  /** Hoja 1 (sin datos personales): manda código de prueba + aparato + minutos, aunque haya dicho "Ahora no". Sin reintento; si falla no pasa nada. */
+  function postFirstDocMinutesToSheet(min) {
+    try {
+      if (global.location?.hostname !== 'arpa.arpatechnologyglobal.com') return;
+      const codigo = getSavedLicenseCode().toUpperCase();
+      const deviceId = (localStorage.getItem(DEVICE_ID_KEY) || '').trim();
+      if (codigo.indexOf('ARPA-FREE-') !== 0 || deviceId.length < 12) return;
+      const p = fetch(LICENSE_API, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ accion: 'registrarMinutosPrimerDoc', codigo: codigo, deviceId: deviceId, minutosPrimerDoc: min })
+      });
+      if (p && typeof p.catch === 'function') p.catch(() => {});
+    } catch (e) { /* ignore */ }
+  }
+
+  /** Guarda los minutos SOLO con el primer documento; si ya estaba sincronizado, avisa al servidor. */
+  function recordFirstDocMinutes() {
+    try {
+      // Si ya había un documento guardado antes (p. ej. técnico anterior a esta versión), este NO es el primero: no guarda ni envía.
+      if (localStorage.getItem(TRIAL_DOC_SAVED_KEY) === 'true') return;
+      if (localStorage.getItem(TRIAL_DOC_MIN_KEY) != null && localStorage.getItem(TRIAL_DOC_MIN_KEY) !== '') return;
+      const min = minutesSinceTrialStart();
+      if (min == null) return;
+      localStorage.setItem(TRIAL_DOC_MIN_KEY, String(min));
+      postFirstDocMinutesToSheet(min);
+      if (isSynced()) {
+        const stored = readStoredTrialPayload();
+        if (stored && stored.telefono && stored.fechaInicio && stored.trialId) {
+          postRegisterTrial(stored).catch(() => {});
+        }
+      }
+    } catch (e) { /* ignore */ }
+  }
+
   function onDocumentSaved(docType) {
+    recordFirstDocMinutes();
     try {
       localStorage.setItem(TRIAL_DOC_SAVED_KEY, 'true');
     } catch (e) { /* ignore */ }
@@ -661,6 +712,8 @@
     TRIAL_PAIS_KEY,
     TRIAL_ID_KEY,
     TRIAL_DOC_SAVED_KEY,
+    TRIAL_DOC_MIN_KEY,
+    minutesSinceTrialStart,
     TRIAL_CAPTURED_KEY,
     TRIAL_LATER_KEY,
     ensureTrialStartSilent,
