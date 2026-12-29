@@ -281,7 +281,8 @@
     const jsPDF = global.jspdf?.jsPDF || global.jsPDF;
     const html2canvas = global.html2canvas;
     if (!jsPDF || !html2canvas || !element) throw new Error('pdf-captura: falta jsPDF/html2canvas');
-    if (document.fonts?.ready) await document.fonts.ready;
+    // Con señal muy débil las letras de Google no terminan de cargar: se espera como mucho 2,5 s.
+    if (document.fonts?.ready) await Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 2500))]);
     await waitFrames();
 
     const contentWmm = LETTER.widthMm - LETTER.marginX * 2;
@@ -312,7 +313,7 @@
           const root = cloneDoc.querySelector(`[data-arpa-pdf-root="${marker}"]`);
           if (!root) return;
           normalizeTextNodes(root);
-          if (cloneDoc.fonts?.ready) { try { await cloneDoc.fonts.ready; } catch (e) { /* sigue */ } }
+          if (cloneDoc.fonts?.ready) { try { await Promise.race([cloneDoc.fonts.ready, new Promise((r) => setTimeout(r, 2500))]); } catch (e) { /* sigue */ } }
           const win = cloneDoc.defaultView;
           dibujarLetraPorLetra(root, win);
           await prepararImagenesObjectFit(root, win, scale);

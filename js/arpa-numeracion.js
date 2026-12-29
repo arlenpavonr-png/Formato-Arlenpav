@@ -142,7 +142,11 @@
     let numero = localBase + 1;
     let sincronizado = false;
     try {
-      const cloudNumero = await global.ArpaCloudSync?.obtenerSiguienteNumeroCloud?.(docType, localBase);
+      // Con señal muy débil la nube ni contesta ni falla: se espera como mucho 4 s y se usa el número local.
+      const cloudNumero = await Promise.race([
+        global.ArpaCloudSync?.obtenerSiguienteNumeroCloud?.(docType, localBase),
+        new Promise((resolve) => setTimeout(() => resolve(null), 4000))
+      ]);
       if (cloudNumero && cloudNumero > 0) {
         numero = cloudNumero;
         sincronizado = true;
