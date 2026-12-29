@@ -12,9 +12,20 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script>
+// Letras de Google sin frenar la app: antes iban con @import y, con señal muy débil, la pantalla
+// se quedaba en blanco esperándolas. Si no llegan en 4 segundos se sigue con las letras del celular.
+(function () {
+  var letras = document.createElement('link');
+  letras.rel = 'stylesheet';
+  letras.href = 'https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap';
+  var espera = setTimeout(function () { letras.remove(); }, 4000);
+  letras.onload = function () { clearTimeout(espera); };
+  letras.onerror = function () { clearTimeout(espera); letras.remove(); };
+  document.head.appendChild(letras);
+})();
+</script>
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap');
-
   :root {
     --navy: #0f2044;
     --blue: #1a3a6e;
@@ -4583,7 +4594,14 @@ async function nuevoNumero() {
   if (!window.ArpaNumeracion?.blockIfNoLicense?.()) return;
   if (!window.ArpaNumeracion?.blockIfPymeMissingCode?.()) return;
   const field = document.getElementById('numero-formato');
-  const result = await window.ArpaNumeracion.nextNumberAsync('formato', field?.value);
+  const pedido = window.ArpaNumeracion.nextNumberAsync('formato', field?.value);
+  // Se limpia ya, sin esperar el número: con señal débil llega segundos después y borraba lo que el técnico ya había escrito o firmado.
+  clearFormatoDocumentFields({ preserveNumero: true });
+  if (field) field.value = '';
+  try { localStorage.removeItem(window.ArpaBrand.FORMATO_DRAFT_KEY); } catch (e) {}
+  window.ArpaFormatoTipo?.ensureDocumentOficioForNewForm?.();
+  applyUserSettingsToUI?.();
+  const result = await pedido;
   if (!result || result.blocked) return;
   const { value, sincronizado } = result;
   if (!sincronizado) console.warn('[ARPA] Número de formato generado offline, no sincronizado con la nube todavía.');
@@ -4603,10 +4621,6 @@ async function nuevoNumero() {
     }
   }
   if (field) field.value = value;
-  clearFormatoDocumentFields({ preserveNumero: true });
-  try { localStorage.removeItem(window.ArpaBrand.FORMATO_DRAFT_KEY); } catch (e) {}
-  window.ArpaFormatoTipo?.ensureDocumentOficioForNewForm?.();
-  applyUserSettingsToUI?.();
   scheduleFormatoDraftSave();
   const cliente = document.getElementById('formato-cliente-nombre')?.value || '';
   const tipo = document.querySelector('input[name="tipo"]:checked')?.value || 'instalacion';
@@ -4901,6 +4915,8 @@ if ('serviceWorker' in navigator) {
   var trialProvisionToken = 0;
   var ignoreTrialProvisionResult = false;
   var LOADING_MIN_MS = 4000;
+  // Con licencia guardada, si el servidor no contesta en este tiempo se abre como sin internet.
+  var LICENSE_WAIT_MS = 4000;
   var loadingStartedAt = 0;
   var loadingPausedByUser = false;
   var pendingUnlock = null;
@@ -4970,6 +4986,10 @@ if ('serviceWorker' in navigator) {
     hideLoadingContinueBtn();
     loadingPausedByUser = false;
     if (!action) return;
+    if (action.kind === 'sin_respuesta') {
+      abrirSinRespuesta();
+      return;
+    }
     if (action.kind === 'offline') {
       applyOfflineUnlock(action.payload.saved);
       return;
@@ -5260,6 +5280,14 @@ if ('serviceWorker' in navigator) {
     finishAppUnlock();
   }
 
+  function abrirSinRespuesta() {
+    if (window.ArpaTrialCapture && typeof window.ArpaTrialCapture.maybeShowBackupCaptureOnLoad === 'function') {
+      window.ArpaTrialCapture.maybeShowBackupCaptureOnLoad(finishAppUnlock);
+    } else {
+      finishAppUnlock();
+    }
+  }
+
   function applyOfflineUnlock(saved) {
     if (window.ArpaTrialCapture && typeof window.ArpaTrialCapture.maybeShowBackupCaptureOnLoad === 'function') {
       window.ArpaTrialCapture.maybeShowBackupCaptureOnLoad(finishAppUnlock);
@@ -5297,8 +5325,28 @@ if ('serviceWorker' in navigator) {
       return;
     }
 
+    var abiertaSinRespuesta = false;
+    var espera = setTimeout(function () {
+      // Señal muy débil: ni contesta ni falla. La respuesta, si llega después, se aplica abajo.
+      if (getSavedCode() !== saved || !isLoadingPanelVisible()) return;
+      abiertaSinRespuesta = true;
+      if (maybeDeferUnlock('sin_respuesta', { code: saved, saved: saved })) return;
+      abrirSinRespuesta();
+    }, LICENSE_WAIT_MS);
+
     validarLicenciaJsonp(saved)
       .then(function (data) {
+        clearTimeout(espera);
+        if (abiertaSinRespuesta) {
+          if (getSavedCode() !== saved) return; // ya activó otro código
+          if (data && data.valido === true) saveLicenseData(data);
+          else if (data) {
+            pendingUnlock = null;
+            clearLoadingUnlockTimer();
+            handleInvalidLicense(data);
+          }
+          return;
+        }
         if (data && data.valido === true) {
           handleValidLicense(data);
         } else if (isLocallyExpired()) {
@@ -5308,6 +5356,8 @@ if ('serviceWorker' in navigator) {
         }
       })
       .catch(function () {
+        clearTimeout(espera);
+        if (abiertaSinRespuesta) return;
         if (saved && !isLocallyExpired()) {
           if (maybeDeferUnlock('offline', { code: saved, saved: saved })) return;
           applyOfflineUnlock(saved);
@@ -5467,7 +5517,7 @@ if ('serviceWorker' in navigator) {
 <script src="./js/html2canvas.min.js"></script>
 <script src="./js/jspdf.umd.min.js"></script>
 <script src="./js/arpa-pdf-captura.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" crossorigin="anonymous"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" crossorigin="anonymous"></script>
 <script src="./js/arpa-license.js"></script>
 <script src="./js/arpa-oficios.js"></script>
 <script src="./js/arpa-formato-tipo.js"></script>

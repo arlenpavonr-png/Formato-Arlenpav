@@ -599,7 +599,7 @@
         '<div class="aih medir">' + cabeceraHtml(d, false) + '<div class="main">' + bloques.map((x) => '<div class="blk">' + x + '</div>').join('') + '</div>' + pieHtml(d, 1, 1) + '</div>' +
         '<div class="aih medir">' + cabeceraHtml(d, true) + '</div>';
       await esperarImagenes(host);
-      if (document.fonts?.ready) { try { await document.fonts.ready; } catch (e) { /* sin fuentes */ } }
+      if (document.fonts?.ready) { try { await Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 2500))]); } catch (e) { /* sin fuentes */ } }
       ajustarFotos(host);
       const medidas = host.querySelectorAll('.aih.medir');
       const m1 = medidas[0];
@@ -749,5 +749,12 @@
 
   global.ArpaInformeHoja = { generarPdfFile, leerDatos, buildHtml, resumen, getReviewLink, setReviewLink, sumarMeses, normalizarUrl, proximoMantenimiento, renderPlaca, CSS };
   if (document.readyState === 'complete') init();
-  else global.addEventListener('load', init);
+  else {
+    // Con señal muy débil 'load' no llega (letras o medidores colgados): a los 3 s se arranca igual, una sola vez.
+    let listo = false;
+    const unaVez = () => { if (!listo) { listo = true; init(); } };
+    global.addEventListener('load', unaVez);
+    if (document.readyState !== 'loading') setTimeout(unaVez, 3000);
+    else global.addEventListener('DOMContentLoaded', () => setTimeout(unaVez, 3000));
+  }
 })(typeof window !== 'undefined' ? window : globalThis);
